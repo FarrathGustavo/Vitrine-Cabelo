@@ -1,0 +1,40 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- Fundo branco -->
+  <circle cx="100" cy="100" r="98" fill="white"/>
+  <!-- Borda dourada fina -->
+  <circle cx="100" cy="100" r="96" stroke="#C9A455" stroke-width="0.9"/>
+
+  <!-- Braço esquerdo do V (grosso, caligráfico) -->
+  <path d="M61 52 L99 133" stroke="#C9A455" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Haste da pena (braço direito, fino) -->
+  <path d="M99 133 L131 54" stroke="#C9A455" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Filetes da pena (do caule para a esquerda, ficam menores em baixo) -->
+  <path d="M128 61 L113 69" stroke="#C9A455" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M125 69 L110 77" stroke="#C9A455" stroke-width="1.10" stroke-linecap="round"/>
+  <path d="M122 77 L108 85" stroke="#C9A455" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M119 85 L106 92" stroke="#C9A455" stroke-width="0.95" stroke-linecap="round"/>
+  <path d="M116 93 L104 100" stroke="#C9A455" stroke-width="0.85" stroke-linecap="round"/>
+  <path d="M113 101 L103 107" stroke="#C9A455" stroke-width="0.75" stroke-linecap="round"/>
+  <path d="M110 109 L102 114" stroke="#C9A455" stroke-width="0.62" stroke-linecap="round"/>
+  <path d="M107 117 L101 121" stroke="#C9A455" stroke-width="0.50" stroke-linecap="round"/>
+
+  <!-- VITRINE -->
+  <text x="100" y="158"
+        text-anchor="middle"
+        font-family="Georgia,'Times New Roman',serif"
+        font-size="16.5"
+        font-weight="bold"
+        letter-spacing="4.5"
+        fill="#C9A455">VITRINE</text>
+
+  <!-- hair studio -->
+  <text x="100" y="173"
+        text-anchor="middle"
+        font-family="Georgia,'Times New Roman',serif"
+        font-size="9"
+        letter-spacing="3.2"
+        fill="#C9A455"
+        opacity="0.78">hair studio</text>
+</svg>
