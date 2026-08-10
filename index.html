@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vitrine Hair Studio — Salão de Beleza em São Paulo</title>
+  <meta name="description" content="Salão de beleza em São Paulo com 25 anos de experiência. Atendimento individual, ambiente intimista e produtos premium. Conheça o Gloss Express: cabelos brancos nunca mais.">
 
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -40,6 +41,7 @@
       color: var(--text);
       background: var(--cream);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     .bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; }
     .cormo { font-family: 'Cormorant Garamond', serif; }
@@ -59,9 +61,17 @@
       display: inline-block; flex-shrink: 0;
     }
 
-    /* ── WA Flutuante (canto inferior direito) ───── */
+    /* ── Título de seção ─────────────────────────────── */
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .04em;
+      line-height: .92;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+    }
+
+    /* ── WA Flutuante (canto inferior direito) ───────── */
     .wa-float {
-      position: fixed; bottom: 28px; right: 20px; z-index: 9998;
+      position: fixed; bottom: 24px; right: 20px; z-index: 9998;
       display: flex; align-items: center; justify-content: center;
       width: 56px; height: 56px;
       background: var(--gold);
@@ -75,9 +85,7 @@
       box-shadow: 0 6px 28px rgba(201,164,85,.6);
       transform: scale(1.08);
     }
-    .wa-float svg {
-      width: 28px; height: 28px; fill: white;
-    }
+    .wa-float svg { width: 28px; height: 28px; fill: white; }
 
     /* ── Header ──────────────────────────────────────── */
     #header {
@@ -93,6 +101,17 @@
       border-color: rgba(201,164,85,.22);
       box-shadow: 0 2px 32px rgba(42,26,8,.09);
     }
+    .nav-link {
+      position: relative; transition: color .2s;
+      color: var(--text);
+    }
+    .nav-link::after {
+      content: ''; position: absolute;
+      left: 0; bottom: -5px; height: 1.5px; width: 0;
+      background: var(--gold); transition: width .25s ease;
+    }
+    .nav-link:hover { color: var(--gold); }
+    .nav-link:hover::after { width: 100%; }
 
     /* ── Hero pattern (dot sutil) ────────────────────── */
     .hero-left {
@@ -101,44 +120,115 @@
       background-size: 24px 24px;
     }
 
-    /* ── Serviços lista ──────────────────────────────── */
-    .service-item {
-      display: grid;
-      grid-template-columns: 56px 1fr auto;
-      align-items: center; gap: 20px;
-      padding: 26px 0;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
+    /* ── Cards de serviço ────────────────────────────── */
+    .svc-card {
+      position: relative;
+      background: var(--ivory-lt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 34px 30px 30px;
+      transition: border-color .28s, box-shadow .28s, transform .28s;
+      display: flex; flex-direction: column;
+      text-decoration: none; color: inherit;
+      overflow: hidden;
     }
-    .service-item:last-child { border-bottom: none; }
-    .service-num {
+    .svc-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s cubic-bezier(.25,.46,.45,.94);
+    }
+    .svc-card:hover {
+      border-color: rgba(201,164,85,.45);
+      box-shadow: 0 12px 40px rgba(42,26,8,.08);
+      transform: translateY(-3px);
+    }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-card-num {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem; line-height: 1;
-      color: var(--gold); opacity: .4;
-      transition: opacity .2s;
+      font-size: 2.6rem; line-height: 1;
+      color: var(--gold); opacity: .35;
+      transition: opacity .25s;
+      margin-bottom: 14px;
     }
-    .service-item:hover .service-num { opacity: 1; }
-    .service-arrow {
-      color: var(--gold); opacity: 0;
-      transition: opacity .2s, transform .2s;
+    .svc-card:hover .svc-card-num { opacity: .9; }
+    .svc-list { list-style: none; margin: 0; padding: 0; }
+    .svc-list li {
+      position: relative; padding-left: 18px;
+      font-size: .82rem; line-height: 1.55;
+      color: var(--muted); margin-bottom: 8px;
     }
-    .service-item:hover .service-arrow { opacity: 1; transform: translateX(4px); }
-    .service-thumb {
-      display: none;
-      width: 72px; height: 72px;
-      border-radius: 4px; overflow: hidden; flex-shrink: 0;
+    .svc-list li::before {
+      content: ''; position: absolute;
+      left: 0; top: .55em;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--gold); opacity: .55;
     }
-    @media (min-width: 768px) {
-      .service-thumb { display: flex; align-items: center; justify-content: center; }
-      .service-item  { grid-template-columns: 56px 1fr 72px auto; }
+    .svc-cta {
+      margin-top: auto; padding-top: 20px;
+      font-size: .68rem; letter-spacing: .2em;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--gold);
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: gap .2s;
+    }
+    .svc-card:hover .svc-cta { gap: 12px; }
+
+    /* Card destaque (Gloss) */
+    .svc-card.is-feature {
+      background: linear-gradient(155deg, var(--noir) 0%, var(--dark2) 100%);
+      border-color: rgba(201,164,85,.35);
+    }
+    .svc-card.is-feature .svc-card-num { color: var(--gold-lt); opacity: .5; }
+    .svc-card.is-feature h3 { color: var(--champagne); }
+    .svc-card.is-feature .svc-list li { color: rgba(255,255,255,.6); }
+    .svc-card.is-feature .svc-desc { color: rgba(255,255,255,.45); }
+    .svc-card.is-feature .svc-cta { color: var(--gold-lt); }
+    .svc-card.is-feature:hover { border-color: var(--gold); }
+
+    /* ── Badge/pill ──────────────────────────────────── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: .62rem; letter-spacing: .16em;
+      text-transform: uppercase; font-weight: 600;
+      padding: 5px 12px; border-radius: 9999px;
+    }
+    .pill-gold  { background: var(--gold); color: #fff; }
+    .pill-ghost { background: rgba(201,164,85,.12); color: var(--gold-dk); border: 1px solid rgba(201,164,85,.3); }
+
+    /* ── Benefícios (Gloss) ──────────────────────────── */
+    .benefit {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(201,164,85,.12);
+    }
+    .benefit:last-child { border-bottom: none; }
+    .benefit-ico {
+      flex-shrink: 0; width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(201,164,85,.14);
+      border: 1px solid rgba(201,164,85,.35);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-lt);
     }
 
-    /* ── Galeria ─────────────────────────────────────── */
-    .gallery-item {
-      overflow: hidden; position: relative; border-radius: 4px;
+    /* ── Marcas ──────────────────────────────────────── */
+    .brand-chip {
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px 10px;
+      border: 1px solid rgba(201,164,85,.22);
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; letter-spacing: .12em;
+      color: var(--champagne);
+      transition: border-color .25s, background .25s;
+      text-align: center;
     }
+    .brand-chip:hover { border-color: rgba(201,164,85,.55); background: rgba(201,164,85,.06); }
+
+    /* ── Galeria ─────────────────────────────────────── */
+    .gallery-item { overflow: hidden; position: relative; border-radius: 4px; }
     .gallery-item .g-inner {
       transition: transform .5s cubic-bezier(.25,.46,.45,.94);
       width: 100%; height: 100%;
@@ -174,10 +264,10 @@
     #mob-menu { display: none; }
     #mob-menu.open { display: block; }
 
-    /* ── Placeholder base ───────────────────────────────── */
+    /* ── Placeholder base ────────────────────────────── */
     .ph { display: flex; align-items: center; justify-content: center; }
 
-    /* ── Placeholder de imagem — visível ao cliente ─────── */
+    /* Placeholder de imagem */
     .img-ph {
       border: 2px dashed rgba(201,164,85,.55) !important;
       background:
@@ -188,8 +278,7 @@
         ) !important;
       display: flex !important;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center;
       gap: 10px;
     }
     .ph-ico { color: rgba(201,164,85,.75); flex-shrink: 0; }
@@ -209,11 +298,10 @@
           transparent 5px, transparent 14px
         ) !important;
       display: flex !important;
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center;
     }
 
-    /* ── Placeholder de texto ────────────────────────────── */
+    /* Placeholder de texto */
     .fill-me {
       background: rgba(201,164,85,.11);
       border: 1px dashed rgba(168,134,46,.5);
@@ -244,14 +332,14 @@
     }
   </style>
 </head>
-<body class="pb-14">
+<body>
 
 
 <!-- ════════════════════════════════════════════════
      FLUTUANTE WHATSAPP (canto inferior direito)
 ════════════════════════════════════════════════ -->
 <a href="https://wa.me/5511983417291?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Vitrine%20Hair%20Studio."
-   target="_blank" class="wa-float" aria-label="Enviar mensagem pelo WhatsApp">
+   target="_blank" class="wa-float" aria-label="Agendar pelo WhatsApp">
   <svg viewBox="0 0 24 24" fill="white">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
@@ -259,40 +347,36 @@
 
 
 <!-- ════════════════════════════════════════════════
-     1. HEADER — logo real + nav limpa
+     1. HEADER
 ════════════════════════════════════════════════ -->
 <header id="header" class="fixed top-0 inset-x-0 z-50">
   <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
 
-    <!-- Logo -->
-    <a href="#hero" class="flex items-center">
+    <a href="#hero" class="flex items-center flex-shrink-0">
       <img src="logo.png" alt="Vitrine Hair Studio" class="h-14 w-auto">
     </a>
 
-    <!-- Nav desktop -->
-    <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-widest uppercase"
-         style="color:var(--text);">
-      <a href="#servicos"    style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text)'">Serviços</a>
-      <a href="#resultados"  style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text)'">Resultados</a>
-      <a href="#sobre"       style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text)'">Sobre</a>
-      <a href="#localizacao" style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text)'">Contato</a>
+    <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-widest uppercase">
+      <a href="#servicos"    class="nav-link">Serviços</a>
+      <a href="#gloss"       class="nav-link" style="color:var(--gold);">Gloss Express</a>
+      <a href="#resultados"  class="nav-link">Resultados</a>
+      <a href="#sobre"       class="nav-link">Sobre</a>
+      <a href="#localizacao" class="nav-link">Contato</a>
     </nav>
 
-    <!-- CTA desktop — botão real dourado -->
     <a href="https://wa.me/5511983417291?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Vitrine%20Hair%20Studio."
        target="_blank"
-       class="hidden md:inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase"
+       class="hidden lg:inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase flex-shrink-0"
        style="background:var(--gold); color:#fff; padding:.55rem 1.4rem; border-radius:9999px;
-              box-shadow:0 2px 14px rgba(201,164,85,.35); transition:background .2s,transform .15s,box-shadow .2s;"
+              box-shadow:0 2px 14px rgba(201,164,85,.35); transition:background .2s,box-shadow .2s;"
        onmouseover="this.style.background='var(--gold-dk)';this.style.boxShadow='0 4px 20px rgba(201,164,85,.5)'"
        onmouseout="this.style.background='var(--gold)';this.style.boxShadow='0 2px 14px rgba(201,164,85,.35)'">
       Agendar
     </a>
 
-    <!-- Hamburger mobile -->
     <button onclick="document.getElementById('mob-menu').classList.toggle('open')"
-            class="md:hidden p-2" style="color:var(--text);" aria-label="Menu">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            class="lg:hidden p-2" style="color:var(--text);" aria-label="Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
     </button>
@@ -300,16 +384,18 @@
 
   <!-- Mobile menu -->
   <div id="mob-menu" style="background:var(--ivory); border-top:1px solid var(--border);">
-    <nav class="flex flex-col gap-5 px-5 py-6 text-xs font-medium tracking-widest uppercase"
-         style="color:var(--muted);">
+    <nav class="flex flex-col gap-5 px-6 py-7 text-xs font-medium tracking-widest uppercase"
+         style="color:var(--text);">
       <a href="#servicos"    onclick="document.getElementById('mob-menu').classList.remove('open')">Serviços</a>
+      <a href="#gloss"       onclick="document.getElementById('mob-menu').classList.remove('open')" style="color:var(--gold);">Gloss Express</a>
       <a href="#resultados"  onclick="document.getElementById('mob-menu').classList.remove('open')">Resultados</a>
       <a href="#sobre"       onclick="document.getElementById('mob-menu').classList.remove('open')">Sobre</a>
       <a href="#localizacao" onclick="document.getElementById('mob-menu').classList.remove('open')">Contato</a>
-      <a href="https://wa.me/5511983417291" target="_blank"
-         class="inline-flex items-center gap-2 mt-1"
-         style="color:var(--gold); font-weight:500;">
-        <span class="line-gold"></span> Agendar
+      <a href="https://wa.me/5511983417291?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Vitrine%20Hair%20Studio."
+         target="_blank"
+         class="inline-flex items-center justify-center gap-2 mt-1"
+         style="background:var(--gold); color:#fff; padding:.7rem 1.4rem; border-radius:9999px;">
+        Agendar pelo WhatsApp
       </a>
     </nav>
   </div>
@@ -317,24 +403,23 @@
 
 
 <!-- ════════════════════════════════════════════════
-     2. HERO — ivory esquerda / escuro direita
-         Legível sem JavaScript desde o primeiro pixel
+     2. HERO
 ════════════════════════════════════════════════ -->
-<section id="hero" class="min-h-screen flex overflow-hidden">
+<section id="hero" class="lg:min-h-screen flex overflow-hidden">
 
-  <!-- LEFT: ivory — texto legível imediatamente -->
+  <!-- LEFT: ivory -->
   <div class="hero-left relative z-10 flex flex-col justify-center
-              pb-20 pt-32 px-8 md:px-16
+              pb-16 pt-32 lg:pb-20 px-7 md:px-14 lg:px-16
               w-full lg:w-[54%] flex-shrink-0">
 
-    <!-- Logo watermark sutil no fundo -->
+    <!-- Logo watermark -->
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
          style="opacity:.035;">
       <img src="logo.svg" alt="" class="w-[420px] h-[420px]">
     </div>
 
     <!-- Linha decorativa -->
-    <div class="absolute left-8 md:left-16 top-32 w-px h-12"
+    <div class="absolute left-7 md:left-14 lg:left-16 top-28 w-px h-12"
          style="background:linear-gradient(to bottom, transparent, var(--gold));"></div>
 
     <!-- Eyebrow -->
@@ -344,15 +429,17 @@
 
     <!-- Headline -->
     <h1 class="bebas leading-none mb-5 relative" id="h-title"
-        style="opacity:0; line-height:.9; font-size:clamp(4.5rem,14vw,8.5rem); color:var(--text);">
+        style="opacity:0; line-height:.88; font-size:clamp(4rem,13vw,8rem); color:var(--text);">
       BRILHE<br>
       <span style="color:var(--gold);">SEMPRE</span>
     </h1>
 
-    <!-- Prova social — imediatamente abaixo do headline -->
-    <div class="flex items-center gap-3 mb-5 relative" id="h-proof" style="opacity:0;">
+    <!-- Prova social -->
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-6 relative" id="h-proof" style="opacity:0;">
       <span style="color:#F5C542; letter-spacing:.04em; font-size:1rem;">★★★★★</span>
-      <span class="text-xs font-medium" style="color:var(--muted);">500+ clientes satisfeitas · São Paulo, SP</span>
+      <span class="text-xs font-semibold" style="color:var(--text);">25 anos de experiência</span>
+      <span class="text-xs" style="color:var(--border);">|</span>
+      <span class="text-xs font-medium" style="color:var(--muted);">Atendimento individual</span>
     </div>
 
     <!-- Subtítulo -->
@@ -361,16 +448,17 @@
       seu visual, sua confiança
     </p>
 
-    <!-- Descrição curta -->
-    <p class="text-sm leading-relaxed max-w-xs mb-10 relative"
+    <!-- Descrição -->
+    <p class="text-sm leading-relaxed max-w-sm mb-9 relative"
        style="color:var(--muted); opacity:0;" id="h-desc">
-      <span class="fill-me">Proposta de valor — ex.: "Cuidamos de cada fio, cada detalhe, cada cliente — porque você merece se sentir incrível todos os dias."</span>
+      Nosso atendimento é individual, com o compromisso de satisfazer
+      e elevar a sua autoestima — em um ambiente tranquilo, seguro e intimista.
     </p>
 
     <!-- CTAs -->
-    <div class="flex flex-col gap-4 relative" id="h-ctas" style="opacity:0">
+    <div class="flex flex-col gap-5 relative" id="h-ctas" style="opacity:0">
       <div class="flex flex-wrap items-center gap-5">
-        <a href="https://wa.me/5511983417291?text=Olá!%20Gostaria%20de%20agendar%20um%20horário."
+        <a href="https://wa.me/5511983417291?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Vitrine%20Hair%20Studio."
            target="_blank"
            class="inline-flex items-center gap-2.5 text-sm font-semibold px-7 py-3.5 rounded-full"
            style="background:var(--gold); color:#fff; box-shadow:0 4px 20px rgba(201,164,85,.4); transition:all .2s"
@@ -392,74 +480,99 @@
           </svg>
         </a>
       </div>
-      <!-- Disponibilidade -->
       <div class="flex items-center gap-2">
         <span class="dot-live"></span>
         <span class="text-xs" style="color:var(--muted);">Agendamentos disponíveis esta semana</span>
       </div>
     </div>
 
-    <!-- Divisor dourado vertical (direita do painel) -->
+    <!-- Divisor dourado vertical -->
     <div class="absolute right-0 top-0 bottom-0 w-px hidden lg:block"
          style="background:linear-gradient(to bottom, transparent 5%, rgba(201,164,85,.25) 20%, rgba(201,164,85,.25) 80%, transparent 95%);"></div>
 
-    <!-- Scroll indicator (canto inferior esquerdo) -->
-    <div class="absolute bottom-8 left-16 hidden md:flex flex-col items-center gap-2"
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-16 hidden xl:flex flex-col items-center gap-2"
          id="h-scroll" style="opacity:0; color:var(--muted);">
       <div class="w-px h-10" style="background:linear-gradient(to bottom, var(--gold), transparent);"></div>
       <span class="text-xs tracking-[.25em] uppercase" style="writing-mode:vertical-rl;">scroll</span>
     </div>
   </div>
 
-  <!-- RIGHT: escuro com gradiente dourado e foto -->
+  <!-- RIGHT: escuro com foto + selo Gloss -->
   <div class="flex-1 hidden lg:block relative" style="background:var(--dark);">
-    <!-- Placeholder foto -->
     <div class="absolute inset-0 img-ph">
       <svg class="ph-ico" width="44" height="44" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
       </svg>
       <span class="ph-lbl-txt">Foto principal<br>do salão</span>
     </div>
-    <!-- Glow dourado topo -->
+
     <div class="absolute top-0 left-0 right-0 h-56 pointer-events-none"
          style="background:linear-gradient(to bottom, rgba(201,164,85,.14), transparent);"></div>
-    <!-- Glow dourado borda esquerda -->
     <div class="absolute inset-y-0 left-0 w-20 pointer-events-none"
          style="background:linear-gradient(to right, rgba(201,164,85,.07), transparent);"></div>
-    <!-- Logo marca d'água -->
-    <div class="absolute bottom-10 right-10 pointer-events-none" style="opacity:.06;">
-      <img src="logo.svg" alt="" class="w-40 h-40" style="filter:brightness(10);">
-    </div>
+
+    <!-- Selo Gloss Express -->
+    <a href="#gloss" class="absolute bottom-9 left-9 right-9 z-10 block group"
+       style="background:rgba(26,18,8,.88); backdrop-filter:blur(10px);
+              border:1px solid rgba(201,164,85,.35); border-radius:6px;
+              padding:18px 20px; transition:border-color .25s, transform .25s;"
+       onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)'"
+       onmouseout="this.style.borderColor='rgba(201,164,85,.35)';this.style.transform=''">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <div class="pill pill-gold mb-2.5">★ Exclusivo Vitrine</div>
+          <div class="bebas text-2xl leading-none" style="color:var(--champagne);">GLOSS EXPRESS</div>
+          <div class="text-xs mt-1.5" style="color:rgba(255,255,255,.5);">Cabelos brancos nunca mais · sem alergia</div>
+        </div>
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--gold);">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </a>
   </div>
 
 </section>
 
+<!-- Faixa de foto mobile -->
+<div class="lg:hidden relative" style="background:var(--dark); height:200px;">
+  <div class="absolute inset-0 img-ph">
+    <svg class="ph-ico" width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+    </svg>
+    <span class="ph-lbl-txt">Foto principal do salão</span>
+  </div>
+</div>
+
 
 <!-- ════════════════════════════════════════════════
-     3. STATS STRIP — faixa escura com números
+     3. STATS STRIP
 ════════════════════════════════════════════════ -->
 <section style="background:var(--noir);">
-  <div class="max-w-6xl mx-auto px-5 py-10">
-    <div class="grid grid-cols-2 md:grid-cols-4" style="border-color:rgba(201,164,85,.12);">
+  <div class="max-w-6xl mx-auto px-5 py-8 md:py-10">
+    <div class="grid grid-cols-2 md:grid-cols-4">
 
-      <div class="flex flex-col items-center py-6 px-4 text-center border-r" style="border-color:rgba(201,164,85,.12);" data-reveal>
-        <div class="bebas text-5xl md:text-6xl stat-num" style="color:var(--gold);" data-count="500">0</div>
-        <div class="text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.3);">Clientes</div>
+      <div class="flex flex-col items-center py-6 px-3 text-center border-r border-b md:border-b-0"
+           style="border-color:rgba(201,164,85,.12);" data-reveal>
+        <div class="bebas text-5xl md:text-6xl stat-num" style="color:var(--gold);" data-count="25">0</div>
+        <div class="text-[.65rem] md:text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.35);">Anos de experiência</div>
       </div>
 
-      <div class="flex flex-col items-center py-6 px-4 text-center border-r" style="border-color:rgba(201,164,85,.12);" data-reveal data-reveal-delay=".1">
-        <div class="bebas text-5xl md:text-6xl" style="color:var(--gold); border:1.5px dashed rgba(201,164,85,.55); border-radius:6px; padding:2px 14px;">[X]+</div>
-        <div class="text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.3);">Anos de experiência</div>
+      <div class="flex flex-col items-center py-6 px-3 text-center border-b md:border-b-0 md:border-r"
+           style="border-color:rgba(201,164,85,.12);" data-reveal data-reveal-delay=".1">
+        <div class="bebas text-5xl md:text-6xl" style="color:var(--gold);">1:1</div>
+        <div class="text-[.65rem] md:text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.35);">Atendimento individual</div>
       </div>
 
-      <div class="flex flex-col items-center py-6 px-4 text-center border-r" style="border-color:rgba(201,164,85,.12);" data-reveal data-reveal-delay=".2">
-        <div class="bebas text-5xl md:text-6xl" style="color:var(--gold);">5.0</div>
-        <div class="text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.3);">Google ★★★★★</div>
+      <div class="flex flex-col items-center py-6 px-3 text-center border-r"
+           style="border-color:rgba(201,164,85,.12);" data-reveal data-reveal-delay=".2">
+        <div class="bebas text-5xl md:text-6xl" style="color:var(--gold);">4</div>
+        <div class="text-[.65rem] md:text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.35);">Marcas premium</div>
       </div>
 
-      <div class="flex flex-col items-center py-6 px-4 text-center" data-reveal data-reveal-delay=".3">
-        <div class="bebas text-5xl md:text-6xl stat-num" style="color:var(--gold);" data-count="5">0</div>
-        <div class="text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.3);">Especialidades</div>
+      <div class="flex flex-col items-center py-6 px-3 text-center" data-reveal data-reveal-delay=".3">
+        <div class="bebas text-5xl md:text-6xl" style="color:var(--gold); border:1.5px dashed rgba(201,164,85,.5); border-radius:6px; padding:0 12px;">5.0</div>
+        <div class="text-[.65rem] md:text-xs tracking-widest uppercase mt-1" style="color:rgba(255,255,255,.35);">Google ★★★★★</div>
       </div>
 
     </div>
@@ -468,117 +581,95 @@
 
 
 <!-- ════════════════════════════════════════════════
-     4. SERVIÇOS — lista numerada com thumbnail
+     4. SERVIÇOS — 3 categorias em cards
 ════════════════════════════════════════════════ -->
-<section id="servicos" style="background:var(--cream);" class="py-24">
-  <div class="max-w-5xl mx-auto px-5">
+<section id="servicos" style="background:var(--cream);" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-6">
 
-    <div class="flex flex-col md:flex-row md:items-end gap-6 mb-16">
+    <div class="flex flex-col md:flex-row md:items-end gap-5 md:gap-10 mb-14">
       <div>
         <div class="eyebrow mb-3" data-reveal>O que oferecemos</div>
-        <h2 class="bebas text-6xl md:text-8xl leading-none" data-reveal data-reveal-delay=".07">SERVIÇOS</h2>
+        <h2 class="sec-title" data-reveal data-reveal-delay=".07">SERVIÇOS</h2>
       </div>
-      <p class="cormo italic text-lg md:text-xl max-w-xs mb-1"
+      <p class="cormo italic text-lg md:text-xl max-w-sm md:mb-2"
          style="color:var(--muted);" data-reveal data-reveal-delay=".14">
-        Cuidados completos para cada detalhe da sua beleza.
+        Cuidados completos para cada detalhe da sua beleza, com produtos de qualidade e atendimento exclusivo.
       </p>
     </div>
 
-    <div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20agendar%20serviço%20de%20cabelo."
-         target="_blank" class="service-item" data-reveal>
-        <div class="service-num">01</div>
-        <div>
-          <div class="font-medium text-base mb-1">Cabelos</div>
-          <div class="text-sm" style="color:var(--muted);">Corte, coloração, progressiva, hidratação e tratamentos especializados.</div>
-        </div>
-        <div class="service-thumb img-ph-sm">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:rgba(201,164,85,.65)">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+      <!-- 01 CABELOS -->
+      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20agendar%20um%20serviço%20de%20cabelo."
+         target="_blank" class="svc-card" data-reveal>
+        <div class="svc-card-num">01</div>
+        <h3 class="bebas text-3xl leading-none mb-2">CABELOS</h3>
+        <p class="svc-desc text-sm mb-5" style="color:var(--muted);">
+          Do corte à cor, com técnica e produtos premium.
+        </p>
+        <ul class="svc-list">
+          <li>Cortes masculino, feminino e infantil</li>
+          <li>Reconstrução e hidratação</li>
+          <li>Loiros</li>
+          <li>Ruivos</li>
+          <li>Botox capilar</li>
+          <li>Lisstino capilar — cachos preservados, sem frizz</li>
+        </ul>
+        <span class="svc-cta">
+          Agendar
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
-        </div>
-        <div class="service-arrow">
-          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
+        </span>
       </a>
 
-      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20agendar%20manicure%20ou%20pedicure."
-         target="_blank" class="service-item" data-reveal data-reveal-delay=".06">
-        <div class="service-num">02</div>
-        <div>
-          <div class="font-medium text-base mb-1">Manicure & Pedicure</div>
-          <div class="text-sm" style="color:var(--muted);">Esmaltação, gel, semipermanente, francesinha e nail art premium.</div>
-        </div>
-        <div class="service-thumb img-ph-sm">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:rgba(201,164,85,.65)">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+      <!-- 02 MANICURE & ESTÉTICA -->
+      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20agendar%20manicure,%20pedicure%20ou%20depilação."
+         target="_blank" class="svc-card" data-reveal data-reveal-delay=".08">
+        <div class="svc-card-num">02</div>
+        <h3 class="bebas text-3xl leading-none mb-2">MÃOS, PÉS &amp; ESTÉTICA</h3>
+        <p class="svc-desc text-sm mb-5" style="color:var(--muted);">
+          Cuidado dos detalhes que completam o seu visual.
+        </p>
+        <ul class="svc-list">
+          <li>Manicure</li>
+          <li>Pedicure</li>
+          <li>Depilação com cera</li>
+          <li>Depilação linha egípcia</li>
+          <li>Design de sobrancelha</li>
+        </ul>
+        <span class="svc-cta">
+          Agendar
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
-        </div>
-        <div class="service-arrow">
-          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
+        </span>
       </a>
 
-      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Gloss%20Express."
-         target="_blank" class="service-item" data-reveal data-reveal-delay=".12">
-        <div class="service-num">03</div>
-        <div>
-          <div class="font-medium text-base mb-1">Gloss Express</div>
-          <div class="text-sm" style="color:var(--muted);">Brilho imediato sem formol — reduz volume e devolve a vida aos fios.</div>
+      <!-- 03 GLOSS EXPRESS — destaque -->
+      <a href="#gloss" class="svc-card is-feature md:col-span-2 lg:col-span-1"
+         data-reveal data-reveal-delay=".16">
+        <div class="flex items-start justify-between">
+          <div class="svc-card-num">03</div>
+          <span class="pill pill-gold mt-1">★ Exclusivo</span>
         </div>
-        <div class="service-thumb img-ph-sm">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:rgba(201,164,85,.65)">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+        <h3 class="bebas text-3xl leading-none mb-2">GLOSS EXPRESS</h3>
+        <p class="svc-desc text-sm mb-5">
+          Cabelos brancos nunca mais — coloração permanente só nos fios brancos.
+        </p>
+        <ul class="svc-list">
+          <li>Coloração permanente apenas nos fios brancos</li>
+          <li>Livre de alergias</li>
+          <li>Aplicação direto na raiz</li>
+          <li>Não deixa o cabelo natural avermelhado</li>
+          <li>Resultado com muita naturalidade</li>
+        </ul>
+        <span class="svc-cta">
+          Saiba mais
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
-        </div>
-        <div class="service-arrow">
-          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
-      </a>
-
-      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20agendar%20uma%20massagem."
-         target="_blank" class="service-item" data-reveal data-reveal-delay=".18">
-        <div class="service-num">04</div>
-        <div>
-          <div class="font-medium text-base mb-1">Massagem</div>
-          <div class="text-sm" style="color:var(--muted);">Relaxante e modeladora para aliviar tensões e renovar o bem-estar.</div>
-        </div>
-        <div class="service-thumb img-ph-sm">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:rgba(201,164,85,.65)">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-        </div>
-        <div class="service-arrow">
-          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
-      </a>
-
-      <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20agendar%20maquiagem."
-         target="_blank" class="service-item" data-reveal data-reveal-delay=".24">
-        <div class="service-num">05</div>
-        <div>
-          <div class="font-medium text-base mb-1">Maquiagem</div>
-          <div class="text-sm" style="color:var(--muted);">Social, noiva e festa com produtos de alta performance que duram o dia todo.</div>
-        </div>
-        <div class="service-thumb img-ph-sm">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:rgba(201,164,85,.65)">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-        </div>
-        <div class="service-arrow">
-          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
+        </span>
       </a>
 
     </div>
@@ -587,18 +678,139 @@
 
 
 <!-- ════════════════════════════════════════════════
-     5. GALERIA — grid assimétrico + badges Antes/Depois
+     5. GLOSS EXPRESS — seção dedicada
 ════════════════════════════════════════════════ -->
-<section id="resultados" style="background:var(--ivory);" class="py-24">
-  <div class="max-w-6xl mx-auto px-5">
+<section id="gloss" class="py-20 md:py-28 relative overflow-hidden"
+         style="background:linear-gradient(165deg, var(--noir) 0%, var(--dark2) 55%, var(--noir) 100%);">
 
-    <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+  <!-- Marca d'água -->
+  <div class="absolute -right-20 top-1/2 -translate-y-1/2 pointer-events-none hidden lg:block"
+       style="opacity:.04;">
+    <img src="logo.svg" alt="" class="w-[520px] h-[520px]" style="filter:brightness(10);">
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Texto -->
+      <div data-reveal-left>
+        <span class="pill pill-gold mb-6">★ Exclusividade Vitrine</span>
+
+        <h2 class="bebas leading-none mb-6"
+            style="font-size:clamp(2.8rem,7vw,5rem); line-height:.9; color:var(--champagne);">
+          CABELOS BRANCOS<br>
+          <span style="color:var(--gold);">NUNCA MAIS</span>
+        </h2>
+
+        <p class="cormo italic text-xl md:text-2xl font-light mb-7" style="color:rgba(255,255,255,.6);">
+          Coloração permanente feita só para os fios brancos.
+        </p>
+
+        <p class="text-sm leading-relaxed mb-9 max-w-md" style="color:rgba(255,255,255,.5);">
+          O Gloss Express cobre os fios brancos direto na raiz, sem alterar a cor natural do
+          restante do cabelo. O resultado é uniforme, discreto e com muita naturalidade —
+          sem o tom avermelhado que as colorações comuns costumam deixar.
+        </p>
+
+        <a href="https://wa.me/5511983417291?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Gloss%20Express."
+           target="_blank"
+           class="inline-flex items-center gap-2.5 text-sm font-semibold px-8 py-4 rounded-full"
+           style="background:var(--gold); color:#fff; box-shadow:0 6px 26px rgba(201,164,85,.4); transition:all .2s"
+           onmouseover="this.style.background='var(--gold-lt)';this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.background='var(--gold)';this.style.transform=''">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Quero saber mais
+        </a>
+      </div>
+
+      <!-- Benefícios + foto -->
+      <div data-reveal-right>
+
+        <!-- Foto antes/depois -->
+        <div class="img-ph rounded-sm mb-8 relative" style="height:260px;">
+          <svg class="ph-ico" width="38" height="38" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="ph-lbl-txt">Antes e depois<br>Gloss Express</span>
+          <div class="absolute top-3 left-3 flex gap-1.5 pointer-events-none">
+            <span class="px-2 py-0.5 text-[.6rem] tracking-wider rounded-sm" style="background:rgba(26,18,8,.8);color:rgba(255,255,255,.6);">ANTES</span>
+            <span class="px-2 py-0.5 text-[.6rem] tracking-wider rounded-sm font-semibold" style="background:var(--gold);color:#fff;">DEPOIS</span>
+          </div>
+        </div>
+
+        <!-- Benefícios -->
+        <div>
+          <div class="benefit">
+            <div class="benefit-ico">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--champagne);">Só nos fios brancos</div>
+              <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.4);">A cor natural do resto do cabelo permanece intacta.</div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-ico">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--champagne);">Livre de alergias</div>
+              <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.4);">Formulação segura, aplicada com tranquilidade na raiz.</div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-ico">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--champagne);">Sem tom avermelhado</div>
+              <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.4);">Não altera o cabelo natural para tons alaranjados.</div>
+            </div>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-ico">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-medium" style="color:var(--champagne);">Resultado natural</div>
+              <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.4);">Ninguém percebe a coloração — só o cabelo bonito.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     6. GALERIA — resultados
+════════════════════════════════════════════════ -->
+<section id="resultados" style="background:var(--ivory);" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-5">
       <div>
         <div class="eyebrow mb-3" data-reveal>Nosso trabalho</div>
-        <h2 class="bebas text-6xl md:text-8xl leading-none" data-reveal data-reveal-delay=".07">RESULTADOS</h2>
+        <h2 class="sec-title" data-reveal data-reveal-delay=".07">RESULTADOS</h2>
       </div>
       <a href="https://www.instagram.com/vitrinehairstudio" target="_blank"
-         class="eyebrow flex items-center gap-2 self-start md:self-end pb-1"
+         class="eyebrow flex items-center gap-2 self-start md:self-end md:pb-3"
          style="opacity:.75; transition:opacity .2s"
          onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.75'"
          data-reveal data-reveal-delay=".14">
@@ -618,9 +830,9 @@
         <div class="gallery-item" style="height:220px;" data-reveal-scale>
           <div class="g-inner img-ph" style="height:100%;">
             <svg class="ph-ico" width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="ph-lbl-txt">Resultado 1</span>
+            <span class="ph-lbl-txt">Coloração</span>
           </div>
-          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Resultado 1</span></div>
+          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Coloração</span></div>
           <div class="absolute top-2.5 left-2.5 z-10 flex gap-1 pointer-events-none">
             <span class="px-1.5 py-0.5 text-xs tracking-wider rounded-sm" style="background:rgba(26,18,8,.72);color:rgba(255,255,255,.55);">ANTES</span>
             <span class="px-1.5 py-0.5 text-xs tracking-wider rounded-sm font-medium" style="background:var(--gold);color:#fff;">DEPOIS</span>
@@ -629,9 +841,9 @@
         <div class="gallery-item" style="height:280px;" data-reveal-scale data-reveal-delay=".08">
           <div class="g-inner img-ph" style="height:100%;">
             <svg class="ph-ico" width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="ph-lbl-txt">Resultado 2</span>
+            <span class="ph-lbl-txt">Loiros</span>
           </div>
-          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Resultado 2</span></div>
+          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Loiros</span></div>
         </div>
       </div>
 
@@ -653,16 +865,16 @@
         <div class="gallery-item" style="height:280px;" data-reveal-scale data-reveal-delay=".12">
           <div class="g-inner img-ph" style="height:100%;">
             <svg class="ph-ico" width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="ph-lbl-txt">Resultado 3</span>
+            <span class="ph-lbl-txt">Ruivos</span>
           </div>
-          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Resultado 3</span></div>
+          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Ruivos</span></div>
         </div>
         <div class="gallery-item" style="height:220px;" data-reveal-scale data-reveal-delay=".16">
           <div class="g-inner img-ph" style="height:100%;">
             <svg class="ph-ico" width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="ph-lbl-txt">Resultado 4</span>
+            <span class="ph-lbl-txt">Lisstino / Botox</span>
           </div>
-          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Resultado 4</span></div>
+          <div class="g-overlay"><span class="text-white text-xs tracking-widest">Foto — Lisstino / Botox</span></div>
         </div>
       </div>
 
@@ -672,45 +884,48 @@
 
 
 <!-- ════════════════════════════════════════════════
-     6. SOBRE — seção escura editorial
+     7. SOBRE
 ════════════════════════════════════════════════ -->
-<section id="sobre" style="background:var(--dark2);" class="py-24 overflow-hidden">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="grid md:grid-cols-2 gap-14 items-center">
+<section id="sobre" style="background:var(--dark2);" class="py-20 md:py-28 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
       <div data-reveal-left>
         <div class="eyebrow mb-5" style="color:rgba(201,164,85,.55);">Sobre nós</div>
 
-        <p class="cormo text-3xl md:text-4xl mb-8 leading-snug italic font-light"
+        <p class="cormo text-2xl md:text-4xl mb-8 leading-snug italic font-light"
            style="color:var(--champagne);">
-          <span class="fill-dark">Frase impactante da proprietária ou missão do salão em até duas linhas</span>
+          "Nosso atendimento é individual, com o compromisso de satisfazer
+          e elevar a autoestima de cada cliente."
         </p>
 
         <div class="w-8 h-px mb-8" style="background:var(--gold);"></div>
 
         <p class="text-sm leading-relaxed mb-4" style="color:rgba(255,255,255,.6);">
-          <span class="fill-dark">Apresentação — história do salão, quem é a proprietária, há quanto tempo no mercado...</span>
+          Nosso espaço nasceu da vontade de atender nossas clientes com segurança e
+          individualidade, em um ambiente tranquilo e com atendimento de excelência.
         </p>
         <p class="text-sm leading-relaxed mb-10" style="color:rgba(255,255,255,.5);">
-          <span class="fill-dark">Missão, valores, diferenciais do atendimento...</span>
+          São <strong style="color:var(--gold-lt); font-weight:600;">25 anos de experiência e notoriedade</strong>,
+          trabalhando com produtos de qualidade e um cuidado que vai muito além do resultado no espelho.
         </p>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid sm:grid-cols-2 gap-x-5 gap-y-6">
           <div class="border-l-2 pl-4" style="border-color:var(--gold);">
-            <div class="text-sm font-medium" style="color:var(--champagne);">Produtos Premium</div>
-            <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.3);"><span class="fill-dark">Marcas utilizadas</span></div>
+            <div class="text-sm font-medium" style="color:var(--champagne);">Atendimento exclusivo</div>
+            <div class="text-xs mt-1 leading-relaxed" style="color:rgba(255,255,255,.4);">Uma cliente por vez, com total privacidade.</div>
           </div>
           <div class="border-l-2 pl-4" style="border-color:var(--gold);">
-            <div class="text-sm font-medium" style="color:var(--champagne);">Equipe Especializada</div>
-            <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.3);"><span class="fill-dark">Cursos e formações</span></div>
+            <div class="text-sm font-medium" style="color:var(--champagne);">25 anos de experiência</div>
+            <div class="text-xs mt-1 leading-relaxed" style="color:rgba(255,255,255,.4);">Técnica, notoriedade e mão de profissional.</div>
           </div>
           <div class="border-l-2 pl-4" style="border-color:var(--gold);">
-            <div class="text-sm font-medium" style="color:var(--champagne);">Ambiente Único</div>
-            <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.3);"><span class="fill-dark">Descrição do espaço</span></div>
+            <div class="text-sm font-medium" style="color:var(--champagne);">Ambiente intimista</div>
+            <div class="text-xs mt-1 leading-relaxed" style="color:rgba(255,255,255,.4);">Tranquilo, seguro e reservado só para você.</div>
           </div>
           <div class="border-l-2 pl-4" style="border-color:var(--gold);">
-            <div class="text-sm font-medium" style="color:var(--champagne);">Atendimento Exclusivo</div>
-            <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.3);"><span class="fill-dark">Diferencial de atendimento</span></div>
+            <div class="text-sm font-medium" style="color:var(--champagne);">Produtos premium</div>
+            <div class="text-xs mt-1 leading-relaxed" style="color:rgba(255,255,255,.4);">L'Oréal, Kérastase, Riho e Gloss Express.</div>
           </div>
         </div>
       </div>
@@ -718,32 +933,49 @@
       <div class="relative" data-reveal-right>
         <div class="img-ph rounded-sm" style="aspect-ratio:3/4;">
           <svg class="ph-ico" width="44" height="44" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span class="ph-lbl-txt">Foto do salão<br>ou equipe</span>
+          <span class="ph-lbl-txt">Foto do salão<br>ou da proprietária</span>
         </div>
         <div class="absolute -bottom-4 -left-4 px-5 py-4 text-center"
-             style="background:var(--gold); border-radius:2px; border:2px dashed rgba(255,255,255,.55);">
-          <div class="bebas text-3xl text-white">[X]+</div>
-          <div class="text-xs leading-tight mt-0.5" style="color:rgba(255,255,255,.8);">anos de<br>experiência</div>
+             style="background:var(--gold); border-radius:2px;">
+          <div class="bebas text-3xl text-white">25+</div>
+          <div class="text-xs leading-tight mt-0.5" style="color:rgba(255,255,255,.85);">anos de<br>experiência</div>
         </div>
       </div>
 
     </div>
+
+    <!-- Marcas -->
+    <div class="mt-20 pt-12" style="border-top:1px solid rgba(201,164,85,.14);" data-reveal>
+      <div class="text-center mb-8">
+        <div class="eyebrow mb-2" style="color:rgba(201,164,85,.55);">Produtos que usamos</div>
+        <p class="cormo italic text-lg" style="color:rgba(255,255,255,.45);">
+          Marcas premium, escolhidas para cuidar e durar.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="brand-chip">L'ORÉAL</div>
+        <div class="brand-chip">KÉRASTASE</div>
+        <div class="brand-chip">RIHO</div>
+        <div class="brand-chip">GLOSS EXPRESS</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 
 <!-- ════════════════════════════════════════════════
-     7. DEPOIMENTOS — lista editorial
+     8. DEPOIMENTOS
 ════════════════════════════════════════════════ -->
-<section id="depoimentos" style="background:var(--cream);" class="py-24">
-  <div class="max-w-5xl mx-auto px-5">
+<section id="depoimentos" style="background:var(--cream);" class="py-20 md:py-28">
+  <div class="max-w-5xl mx-auto px-6">
 
-    <div class="flex flex-col md:flex-row md:items-end gap-6 mb-14">
+    <div class="flex flex-col md:flex-row md:items-end gap-5 md:gap-8 mb-12">
       <div>
         <div class="eyebrow mb-3" data-reveal>Clientes</div>
-        <h2 class="bebas text-6xl md:text-8xl leading-none" data-reveal data-reveal-delay=".07">AVALIAÇÕES</h2>
+        <h2 class="sec-title" data-reveal data-reveal-delay=".07">AVALIAÇÕES</h2>
       </div>
-      <div class="flex items-center gap-2 pb-2" data-reveal data-reveal-delay=".14">
+      <div class="flex items-center gap-2 md:pb-3" data-reveal data-reveal-delay=".14">
         <span class="bebas text-4xl" style="color:var(--gold);">5.0</span>
         <div>
           <div class="text-xs" style="color:#F5C542;">★★★★★</div>
@@ -753,11 +985,10 @@
     </div>
 
     <div>
-
       <div class="test-item" data-reveal>
-        <div class="flex justify-between items-start mb-3">
+        <div class="flex justify-between items-start gap-4 mb-3">
           <div class="font-medium text-sm"><span class="fill-me">Nome da cliente</span></div>
-          <span class="text-xs" style="color:#F5C542;">★★★★★</span>
+          <span class="text-xs flex-shrink-0" style="color:#F5C542;">★★★★★</span>
         </div>
         <p class="cormo italic text-lg leading-relaxed" style="color:var(--muted);">
           <span class="fill-me">Depoimento real — ex.: "Amei o resultado do meu cabelo! A profissional entendeu exatamente o que eu queria. Já virei cliente fiel."</span>
@@ -765,62 +996,61 @@
       </div>
 
       <div class="test-item" data-reveal data-reveal-delay=".1">
-        <div class="flex justify-between items-start mb-3">
+        <div class="flex justify-between items-start gap-4 mb-3">
           <div class="font-medium text-sm"><span class="fill-me">Nome da cliente</span></div>
-          <span class="text-xs" style="color:#F5C542;">★★★★★</span>
+          <span class="text-xs flex-shrink-0" style="color:#F5C542;">★★★★★</span>
         </div>
         <p class="cormo italic text-lg leading-relaxed" style="color:var(--muted);">
-          <span class="fill-me">Depoimento real — ex.: "Ambiente incrível, atendimento impecável. Fiz manicure e massagem e saí completamente renovada!"</span>
+          <span class="fill-me">Depoimento real — ex.: "Fiz o Gloss Express e ninguém percebeu que era coloração. Ficou natural demais!"</span>
         </p>
       </div>
 
       <div class="test-item" data-reveal data-reveal-delay=".2">
-        <div class="flex justify-between items-start mb-3">
+        <div class="flex justify-between items-start gap-4 mb-3">
           <div class="font-medium text-sm"><span class="fill-me">Nome da cliente</span></div>
-          <span class="text-xs" style="color:#F5C542;">★★★★★</span>
+          <span class="text-xs flex-shrink-0" style="color:#F5C542;">★★★★★</span>
         </div>
         <p class="cormo italic text-lg leading-relaxed" style="color:var(--muted);">
-          <span class="fill-me">Depoimento real — ex.: "Maquiagem de casamento perfeita! Durou o dia todo. Equipe carinhosa e super profissional."</span>
+          <span class="fill-me">Depoimento real — ex.: "Ambiente tranquilo, atendimento só para mim. Me senti cuidada do início ao fim."</span>
         </p>
       </div>
-
     </div>
   </div>
 </section>
 
 
 <!-- ════════════════════════════════════════════════
-     8. LOCALIZAÇÃO & HORÁRIOS
+     9. LOCALIZAÇÃO & HORÁRIOS
 ════════════════════════════════════════════════ -->
-<section id="localizacao" style="background:var(--ivory);" class="py-24">
-  <div class="max-w-6xl mx-auto px-5">
+<section id="localizacao" style="background:var(--ivory);" class="py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-6">
 
-    <div class="mb-14">
+    <div class="mb-12">
       <div class="eyebrow mb-3" data-reveal>Onde estamos</div>
-      <h2 class="bebas text-6xl md:text-8xl leading-none" data-reveal data-reveal-delay=".07">ENCONTRE A GENTE</h2>
+      <h2 class="sec-title" data-reveal data-reveal-delay=".07">ENCONTRE A GENTE</h2>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-14 items-start">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-14 items-start">
 
       <div class="space-y-8" data-reveal-left>
 
         <div class="flex gap-5">
-          <div class="bebas text-2xl pt-0.5" style="color:var(--gold);">01</div>
+          <div class="bebas text-2xl pt-0.5 flex-shrink-0" style="color:var(--gold);">01</div>
           <div>
-            <div class="text-xs font-medium tracking-widest uppercase mb-1" style="color:var(--muted);">Endereço</div>
+            <div class="text-xs font-medium tracking-widest uppercase mb-1.5" style="color:var(--muted);">Endereço</div>
             <div class="text-base">Rua Pamplona, 1326 — Sala 31</div>
-            <div class="text-sm" style="color:var(--muted);"><span class="fill-me">Bairro</span> — São Paulo, SP</div>
+            <div class="text-sm mt-1" style="color:var(--muted);"><span class="fill-me">Bairro</span> — São Paulo, SP</div>
           </div>
         </div>
 
         <div class="flex gap-5">
-          <div class="bebas text-2xl pt-0.5" style="color:var(--gold);">02</div>
-          <div>
-            <div class="text-xs font-medium tracking-widest uppercase mb-2" style="color:var(--muted);">Horários</div>
-            <div class="text-sm space-y-1.5" style="color:var(--text);">
-              <div class="flex justify-between gap-10"><span>Segunda a Sexta</span><span><span class="fill-me">horário</span></span></div>
-              <div class="flex justify-between gap-10"><span>Sábado</span><span><span class="fill-me">horário</span></span></div>
-              <div class="flex justify-between gap-10">
+          <div class="bebas text-2xl pt-0.5 flex-shrink-0" style="color:var(--gold);">02</div>
+          <div class="w-full">
+            <div class="text-xs font-medium tracking-widest uppercase mb-2.5" style="color:var(--muted);">Horários</div>
+            <div class="text-sm space-y-2 max-w-xs" style="color:var(--text);">
+              <div class="flex justify-between gap-6"><span>Segunda a Sexta</span><span class="fill-me">horário</span></div>
+              <div class="flex justify-between gap-6"><span>Sábado</span><span class="fill-me">horário</span></div>
+              <div class="flex justify-between gap-6">
                 <span style="color:var(--muted);">Domingo</span>
                 <span style="color:var(--gold);">Fechado</span>
               </div>
@@ -829,10 +1059,10 @@
         </div>
 
         <div class="flex gap-5">
-          <div class="bebas text-2xl pt-0.5" style="color:var(--gold);">03</div>
+          <div class="bebas text-2xl pt-0.5 flex-shrink-0" style="color:var(--gold);">03</div>
           <div>
-            <div class="text-xs font-medium tracking-widest uppercase mb-2" style="color:var(--muted);">Contato</div>
-            <div class="flex flex-col gap-2 text-sm">
+            <div class="text-xs font-medium tracking-widest uppercase mb-2.5" style="color:var(--muted);">Contato</div>
+            <div class="flex flex-col gap-2.5 text-sm">
               <a href="https://wa.me/5511983417291" target="_blank"
                  class="flex items-center gap-2"
                  style="transition:opacity .2s" onmouseover="this.style.opacity='.6'" onmouseout="this.style.opacity='1'">
@@ -849,10 +1079,21 @@
           </div>
         </div>
 
+        <div class="flex gap-5">
+          <div class="bebas text-2xl pt-0.5 flex-shrink-0" style="color:var(--gold);">04</div>
+          <div>
+            <div class="text-xs font-medium tracking-widest uppercase mb-1.5" style="color:var(--muted);">Atendimento</div>
+            <div class="text-sm leading-relaxed max-w-xs" style="color:var(--text);">
+              Somente com hora marcada — assim garantimos o atendimento
+              individual e exclusivo para cada cliente.
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Mapa placeholder -->
-      <div class="img-ph rounded-sm" style="height:340px;" data-reveal-right>
+      <div class="img-ph rounded-sm" style="height:400px;" data-reveal-right>
         <svg class="ph-ico" width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"
                 d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
@@ -866,21 +1107,22 @@
 
 
 <!-- ════════════════════════════════════════════════
-     9. CTA FINAL — dourado full, impacto máximo
+     10. CTA FINAL
 ════════════════════════════════════════════════ -->
-<section id="cta-final" style="background:var(--gold);" class="py-28 relative overflow-hidden">
+<section id="cta-final" style="background:var(--gold);" class="py-24 md:py-28 relative overflow-hidden">
 
   <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-    <span class="bebas text-[20rem] leading-none select-none"
-          style="color:rgba(255,255,255,.07); white-space:nowrap;">VITRINE</span>
+    <span class="bebas leading-none select-none"
+          style="color:rgba(255,255,255,.07); white-space:nowrap; font-size:clamp(9rem,26vw,20rem);">VITRINE</span>
   </div>
 
-  <div class="relative z-10 max-w-3xl mx-auto px-5 text-center">
-    <div class="eyebrow mb-6" style="color:rgba(255,255,255,.6);">Comece agora</div>
-    <h2 class="bebas text-7xl md:text-9xl leading-none text-white mb-6" data-reveal>
+  <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+    <div class="eyebrow mb-6" style="color:rgba(255,255,255,.65);">Comece agora</div>
+    <h2 class="bebas leading-none text-white mb-6" data-reveal
+        style="font-size:clamp(3.5rem,11vw,8rem); line-height:.9;">
       AGENDE<br>SEU DIA
     </h2>
-    <p class="cormo italic text-xl md:text-2xl mb-10" style="color:rgba(255,255,255,.8);" data-reveal data-reveal-delay=".1">
+    <p class="cormo italic text-xl md:text-2xl mb-10" style="color:rgba(255,255,255,.85);" data-reveal data-reveal-delay=".1">
       Porque você merece se sentir incrível todos os dias.
     </p>
     <div data-reveal data-reveal-delay=".18">
@@ -896,16 +1138,16 @@
         Falar pelo WhatsApp
       </a>
     </div>
-    <p class="text-xs mt-8" style="color:rgba(255,255,255,.4);">(11) 98341-7291 · Rua Pamplona, 1326 — Sala 31</p>
+    <p class="text-xs mt-8" style="color:rgba(255,255,255,.5);">(11) 98341-7291 · Rua Pamplona, 1326 — Sala 31</p>
   </div>
 </section>
 
 
 <!-- ════════════════════════════════════════════════
-     10. FOOTER
+     11. FOOTER
 ════════════════════════════════════════════════ -->
-<footer style="background:var(--noir);" class="pt-12 pb-24">
-  <div class="max-w-6xl mx-auto px-5">
+<footer style="background:var(--noir);" class="pt-14 pb-12">
+  <div class="max-w-6xl mx-auto px-6">
 
     <div class="grid md:grid-cols-3 gap-10 mb-10">
 
@@ -913,8 +1155,9 @@
         <div class="mb-4">
           <img src="logo.png" alt="Vitrine Hair Studio" class="h-14 w-auto">
         </div>
-        <p class="text-xs leading-relaxed" style="color:rgba(255,255,255,.25);">
-          <span class="fill-dark">Tagline ou frase de missão do salão</span>
+        <p class="text-xs leading-relaxed max-w-xs" style="color:rgba(255,255,255,.3);">
+          Atendimento individual, ambiente intimista e 25 anos de experiência
+          cuidando da sua beleza e da sua autoestima.
         </p>
       </div>
 
@@ -922,6 +1165,7 @@
         <div class="eyebrow mb-5" style="color:rgba(201,164,85,.55);">Menu</div>
         <ul class="space-y-2.5 text-xs" style="color:rgba(255,255,255,.35);">
           <li><a href="#servicos"    style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Serviços</a></li>
+          <li><a href="#gloss"       style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Gloss Express</a></li>
           <li><a href="#resultados"  style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Resultados</a></li>
           <li><a href="#sobre"       style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Sobre</a></li>
           <li><a href="#localizacao" style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Contato</a></li>
@@ -936,7 +1180,7 @@
           <li><a href="https://www.instagram.com/vitrinehairstudio" target="_blank"
                  style="transition:color .2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,.35)'">@vitrinehairstudio</a></li>
           <li>Rua Pamplona, 1326 — Sala 31</li>
-          <li style="color:rgba(255,255,255,.2);"><span class="fill-me">Bairro</span> · São Paulo, SP</li>
+          <li><span class="fill-dark">Bairro</span> · São Paulo, SP</li>
         </ul>
       </div>
 
@@ -944,15 +1188,15 @@
 
     <div class="border-t pt-6 flex flex-col md:flex-row justify-between gap-3"
          style="border-color:rgba(255,255,255,.06);">
-      <p class="text-xs" style="color:rgba(255,255,255,.15);">© 2025 Vitrine Hair Studio. Todos os direitos reservados.</p>
-      <p class="text-xs" style="color:rgba(255,255,255,.1);">Desenvolvido com ❤</p>
+      <p class="text-xs" style="color:rgba(255,255,255,.18);">© 2025 Vitrine Hair Studio. Todos os direitos reservados.</p>
+      <p class="text-xs" style="color:rgba(255,255,255,.12);">Desenvolvido com ❤</p>
     </div>
   </div>
 </footer>
 
 
 <!-- ════════════════════════════════════════════════
-     SCRIPTS — Lenis + GSAP (padrão Safety2U)
+     SCRIPTS — Lenis + GSAP
 ════════════════════════════════════════════════ -->
 <script>
 window.addEventListener('load', function () {
@@ -969,7 +1213,8 @@ window.addEventListener('load', function () {
       var t = document.querySelector(this.getAttribute('href'));
       if (!t) return;
       e.preventDefault();
-      lenis.scrollTo(t, { offset: -64, duration: 1.1,
+      document.getElementById('mob-menu').classList.remove('open');
+      lenis.scrollTo(t, { offset: -78, duration: 1.1,
         easing: function(x){ return x < 0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
       });
     });
@@ -979,7 +1224,6 @@ window.addEventListener('load', function () {
   lenis.on('scroll', function (e) {
     document.getElementById('header').classList.toggle('scrolled', e.scroll > 30);
   });
-
 
   /* ── GSAP ScrollTrigger ───────────────────────── */
   gsap.registerPlugin(ScrollTrigger);
